@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rejestracja
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rejestracja
+  template:
+    metadata:
+      labels:
+        app: rejestracja
+    spec:
+      containers:
+      - name: rejestracja
+        image: rejestracja
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5002

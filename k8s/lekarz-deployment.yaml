@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lekarz
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lekarz
+  template:
+    metadata:
+      labels:
+        app: lekarz
+    spec:
+      containers:
+      - name: lekarz
+        image: lekarz
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5004
